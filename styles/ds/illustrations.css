@@ -1,0 +1,57 @@
+/* Illustration paint and motion. Colours come from tokens, so both themes work. */
+.ds-art { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--ds-sans); }
+.ds-art * { transform-box: fill-box; }
+
+/* paint */
+.ds-art .a-panel { fill: var(--ds-surface); stroke: var(--ds-line-strong); }
+.ds-art .a-chip { fill: var(--ds-raised); stroke: var(--ds-line-strong); }
+.ds-art .a-cell { fill: var(--ds-raised); }
+.ds-art .a-bar { fill: var(--ds-line-strong); }
+.ds-art .a-solid { fill: var(--ds-fg); }
+.ds-art .a-line, .ds-art .a-ok, .ds-art .a-accent, .ds-art .a-flow, .ds-art .a-steam, .ds-art .a-onsolid { fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.ds-art .a-line { stroke: var(--ds-dim); }
+.ds-art .a-ok { stroke: var(--ds-ok); }
+.ds-art .a-accent { stroke: var(--ds-accent); }
+.ds-art .a-onsolid { stroke: var(--ds-bg); stroke-width: 2.25; }
+.ds-art .a-ok-fill { fill: var(--ds-ok); }
+.ds-art .a-info-fill { fill: var(--ds-info); }
+.ds-art .a-accent-fill { fill: var(--ds-accent); }
+.ds-art .a-star { fill: var(--ds-mute); }
+.ds-art .a-text { fill: var(--ds-fg); font-size: 18px; }
+.ds-art .a-title { fill: var(--ds-fg); font-size: 20px; font-weight: 560; letter-spacing: -.02em; }
+.ds-art .a-small { fill: var(--ds-mute); font-size: 14px; }
+.ds-art .a-strong { fill: var(--ds-fg); font-weight: 500; }
+
+/* motion: one 10s story, then repeat. --d is each element's cue; -7s opens on the finished picture. */
+.ds-art .a-type { animation: a-type 10s -7s steps(32) infinite; }
+.ds-art .a-pop { transform-origin: center; animation: a-pop 10s calc(var(--d, 0s) - 7s) infinite backwards; }
+.ds-art .a-grow { transform-origin: left; animation: a-grow 10s calc(var(--d, 0s) - 7s) infinite backwards; }
+.ds-art .a-draw { stroke-dasharray: 1; animation: a-draw 10s calc(var(--d, 0s) - 7s) infinite backwards; }
+.ds-art .a-drop { animation: a-drop 10s calc(var(--d, 0s) - 7s) infinite backwards; }
+.ds-art .a-flow { stroke: var(--ds-dim); stroke-dasharray: 3 7; animation: a-flow 1s linear infinite; }
+.ds-art .a-float { animation: a-float 5s ease-in-out infinite; }
+.ds-art .a-late { animation-delay: -2.5s; }
+.ds-art .a-write { animation: a-write 2.4s ease-in-out infinite; }
+.ds-art .a-rise { animation: a-float 7s ease-in-out infinite; }
+.ds-art .a-star { animation: a-twinkle 3s var(--d, 0s) ease-in-out infinite; }
+.ds-art .a-steam { stroke: var(--ds-dim); animation: a-steam 3s var(--d, 0s) ease-out infinite backwards; }
+
+@keyframes a-type { 0% { clip-path: inset(0 100% 0 0); } 16%, 100% { clip-path: inset(0 0 0 0); } }
+@keyframes a-pop { 0% { opacity: 0; transform: translateY(6px) scale(.94); } 5%, 90% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+@keyframes a-grow { 0% { transform: scaleX(0); } 8%, 90% { transform: none; opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes a-draw { 0% { stroke-dashoffset: 1; } 10%, 100% { stroke-dashoffset: 0; } }
+@keyframes a-drop { 0% { opacity: 0; transform: translateY(-14px); } 8%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes a-flow { to { stroke-dashoffset: -10; } }
+@keyframes a-float { 50% { transform: translateY(-6px); } }
+@keyframes a-write { 50% { transform: translate(-16px, 3px); } }
+@keyframes a-twinkle { 50% { opacity: .25; } }
+@keyframes a-steam { from { opacity: 0; transform: translateY(8px); } 40% { opacity: 1; } to { opacity: 0; transform: translateY(-8px); } }
+
+:root[data-motion="off"] .ds-art * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .ds-art * { animation: none !important; } }
+
+/* placement */
+.ds-hero > .ds-art { max-width: 560px; justify-self: center; }
+.ds-notes .ds-art { max-width: 320px; margin-bottom: var(--ds-4); }
+.ds-end { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--ds-7); align-items: center; }
+@media (max-width: 960px) { .ds-end { grid-template-columns: minmax(0, 1fr); } }

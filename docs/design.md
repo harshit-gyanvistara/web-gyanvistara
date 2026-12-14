@@ -1,3 +1,5 @@
+> Superseded by [design-system.md](design-system.md). Kept for history.
+
 # Gyanvistara Design System v2 ("Aurora Classroom")
 
 Concept: a dark-first, luminous "night sky of knowledge" (Gyan = knowledge, Vistara = expanse). Deep indigo canvas, aurora gradient light, glass cards, one saffron warm accent nodding to India. Light sections (Why us, FAQ) invert to warm paper for rhythm. Plain CSS + tiny client components. No emoji icons: use inline SVG (lucide-style, 1.75 stroke).

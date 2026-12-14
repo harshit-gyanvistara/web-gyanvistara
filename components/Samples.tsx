@@ -1,5 +1,5 @@
-"use client";
-import { useRef, useState } from "react";
+import { Window } from "@/components/ds";
+import { Tabs } from "@/components/ds/interactive";
 
 const tabs = [
   {
@@ -27,7 +27,7 @@ const tabs = [
         <p>3. Add ⅜ + ²⁄₈. 4. Riya ate ¾ of a pizza. What fraction is left?</p>
         <h4>Stretch</h4>
         <p>5. A ribbon of 2½ m is cut into pieces of ¼ m. How many pieces? Show your working.</p>
-        <p className="key">Answer key included</p>
+        <p className="ds-tag">Answer key included</p>
       </>
     ),
   },
@@ -41,35 +41,27 @@ const tabs = [
         <p>11. Find the value of (2x + 3)² when x = 2.</p>
         <h4>Section C · Long answer <span>5 × 5 = 25</span></h4>
         <p>16. A shopkeeper buys an item for ₹800 and sells it at a 15% profit. Find the selling price and the profit.</p>
-        <p className="key">Marking scheme and answer key included</p>
+        <p className="ds-tag">Marking scheme and answer key included</p>
       </>
     ),
   },
 ];
 
 export default function Samples() {
-  const [i, setI] = useState(0);
-  const refs = useRef<(HTMLButtonElement | null)[]>([]);
-  const onKey = (e: React.KeyboardEvent) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    e.preventDefault();
-    const n = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
-    setI(n);
-    refs.current[n]?.focus();
-  };
-  const t = tabs[i];
   return (
-    <div className="samples">
-      <div className="stabs" role="tablist" aria-label="Sample outputs" onKeyDown={onKey}>
-        {tabs.map((x, k) => (
-          <button key={x.id} ref={(el) => { refs.current[k] = el; }} role="tab" id={`tab-${x.id}`} aria-selected={i === k} aria-controls={`panel-${x.id}`} tabIndex={i === k ? 0 : -1} className="stab" onClick={() => setI(k)}>{x.label}</button>
-        ))}
-      </div>
-      <div className="glass doc" role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} key={t.id}>
-        <div className="doc-top"><span className="mono">{t.meta}</span><span className="chip warm">Editable draft</span></div>
-        <div className="doc-body">{t.body}</div>
-      </div>
-      <p className="mono samples-note">Sample content shown for illustration.</p>
-    </div>
+    <>
+      <Tabs
+        label="Sample outputs"
+        tabs={tabs.map((t) => ({
+          name: t.label,
+          content: (
+            <Window title={t.meta} note="Editable draft">
+              <div className="ds-sample">{t.body}</div>
+            </Window>
+          ),
+        }))}
+      />
+      <p className="ds-caption">Sample content shown for illustration.</p>
+    </>
   );
 }

@@ -1,0 +1,67 @@
+/* Layer 1: tokens. Change the look here; components never hard-code values. */
+:root {
+  /* color */
+  --ds-bg: #0e0f11;
+  --ds-surface: #131416;
+  --ds-raised: #1b1d21;
+  --ds-line: #1f2125;
+  --ds-line-strong: #2b2e33;
+  --ds-fg: #f3f3f4;
+  --ds-mute: #8a8e96;
+  --ds-dim: #7d818a;      /* smallest readable grey, AA on --ds-bg */
+  --ds-faint: #3f4248;    /* decoration only: ## marks, indexes */
+  --ds-accent: #e8912a;
+  --ds-info: #76a8ff;
+  --ds-ok: #4cc48c;
+  --ds-on-fg: #0e0f11;    /* text on a --ds-fg fill */
+  --ds-ring: rgba(255, 255, 255, .09);
+  --ds-shadow: 0 50px 120px -40px rgba(0, 0, 0, .85);
+
+  /* type: one sans, one mono, weights 400 / 500 / 560 only */
+  --ds-sans: var(--font-geist), system-ui, sans-serif;
+  --ds-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ds-hero: clamp(3rem, 7vw, 6rem);
+  --ds-h2: clamp(2.5rem, 4.8vw, 4rem);
+  --ds-h3: 2.125rem;
+  --ds-lead: 1.125rem;    /* 18 */
+  --ds-body: 1.0625rem;   /* 17 */
+  --ds-ui: .875rem;       /* 14 */
+  --ds-small: .8125rem;   /* 13 */
+
+  /* space, 4px base */
+  --ds-1: 4px; --ds-2: 8px; --ds-3: 12px; --ds-4: 16px; --ds-5: 24px;
+  --ds-6: 32px; --ds-7: 48px; --ds-8: 72px; --ds-9: 112px;
+  --ds-wrap: 1280px;
+  --ds-gutter: 32px;
+
+  /* shape */
+  --ds-r-sm: 6px;   /* inline code, keys */
+  --ds-r-md: 8px;   /* tabs, small buttons */
+  --ds-r-lg: 12px;  /* panels, code blocks, windows */
+  --ds-r-pill: 999px;
+
+  /* motion: colour and small shifts only */
+  --ds-fast: .15s;
+  --ds-med: .2s;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --ds-bg: #fbfbfc;
+  --ds-surface: #ffffff;
+  --ds-raised: #eef0f3;
+  --ds-line: #e5e7ec;
+  --ds-line-strong: #d5d8de;
+  --ds-fg: #111214;
+  --ds-mute: #52565e;
+  --ds-dim: #686c74;
+  --ds-faint: #b4b8c0;
+  --ds-accent: #a4600c;
+  --ds-info: #1f62d0;
+  --ds-ok: #1a7f37;
+  --ds-on-fg: #ffffff;
+  --ds-ring: rgba(0, 0, 0, .09);
+  --ds-shadow: 0 40px 100px -40px rgba(40, 50, 70, .3);
+  color-scheme: light;
+}

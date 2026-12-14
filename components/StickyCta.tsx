@@ -15,8 +15,8 @@ export default function StickyCta() {
     return () => { window.removeEventListener("scroll", onScroll); io?.disconnect(); };
   }, []);
   return (
-    <div className={`sticky-cta${show ? " on" : ""}`} aria-hidden={!show}>
-      <a href="#join" className="btn" tabIndex={show ? 0 : -1}>Join the waitlist</a>
+    <div className={`ds-sticky${show ? " on" : ""}`} aria-hidden={!show}>
+      <a href="#join" className="ds-btn" tabIndex={show ? 0 : -1}>Join the waitlist</a>
     </div>
   );
 }

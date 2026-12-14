@@ -1,13 +1,10 @@
 import { NextResponse } from "next/server";
-import { promises as fs } from "fs";
-import path from "path";
+import { check, FIELDS, tenDigits, type Field } from "@/lib/waitlist";
 
 export const runtime = "nodejs";
 
-const ROLES = ["Teacher", "Principal", "Admin/Coordinator", "Other"];
-const SIZES = ["<20", "20-30", "31-40", "40+"];
-const FILE = path.join(process.cwd(), "data", "waitlist.json");
-let queue: Promise<unknown> = Promise.resolve();
+// Set CORESERVICE_URL per environment. Called from the server only, so the browser never sees it.
+const API = process.env.CORESERVICE_URL ?? "http://k8s-gyanvist-gyanvist-a47cf73b3c-467600174.ap-south-1.elb.amazonaws.com/coreservice";
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
@@ -22,30 +19,37 @@ export async function POST(req: Request) {
   // honeypot: pretend success
   if (str(b.website)) return NextResponse.json({ ok: true });
 
-  const name = str(b.name), email = str(b.email), school = str(b.school);
-  const role = str(b.role), classSize = str(b.classSize), note = str(b.note);
-  const errors: Record<string, string> = {};
-  if (name.length < 2 || name.length > 80) errors.name = "Please enter your full name.";
-  if (email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = "That email doesn't look right.";
-  if (school.length < 2 || school.length > 120) errors.school = "Tell us which school you're from.";
-  if (!ROLES.includes(role)) errors.role = "Choose your role.";
-  if (!SIZES.includes(classSize)) errors.classSize = "Choose your class strength.";
-  if (note.length > 500) errors.note = "Please keep your note under 500 characters.";
+  const f = Object.fromEntries(FIELDS.map((k) => [k, str(b[k])])) as Record<Field, string>;
+  const errors: Partial<Record<Field, string>> = {};
+  for (const k of FIELDS) {
+    const message = check(k, f[k]);
+    if (message) errors[k] = message;
+  }
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, errors }, { status: 400 });
 
-  const entry = { name, email, school, role, classSize, note, createdAt: new Date().toISOString() };
   try {
-    const job = queue.then(async () => {
-      await fs.mkdir(path.dirname(FILE), { recursive: true });
-      let list: unknown[] = [];
-      try { list = JSON.parse(await fs.readFile(FILE, "utf8")); if (!Array.isArray(list)) list = []; } catch {}
-      list.push(entry);
-      await fs.writeFile(FILE, JSON.stringify(list, null, 2));
+    const res = await fetch(`${API}/expected/customer`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: f.name,
+        emailId: f.email,
+        phoneNo: tenDigits(f.phone),
+        designation: f.role,
+        schoolName: f.school,
+        schoolBoard: f.board,
+        schoolCity: f.city,
+        eventName: "Website waitlist",
+      }),
+      signal: AbortSignal.timeout(15_000),
+      cache: "no-store",
     });
-    queue = job.catch(() => {});
-    await job;
-    return NextResponse.json({ ok: true });
-  } catch {
-    return NextResponse.json({ ok: false, error: "Could not save." }, { status: 500 });
+    const reply = await res.json().catch(() => null);
+    if (res.ok && reply?.success !== false) return NextResponse.json({ ok: true });
+    // Status and message only: never log what the visitor typed.
+    console.error("waitlist: API refused", res.status, reply?.message);
+  } catch (e) {
+    console.error("waitlist: API unreachable", e instanceof Error ? e.name : e);
   }
+  return NextResponse.json({ ok: false, error: "Could not save." }, { status: 502 });
 }

@@ -5,13 +5,13 @@ export const metadata: Metadata = { title: "Privacy Policy — Gyanvistara", des
 
 export default function Privacy() {
   return (
-    <LegalShell title="Privacy Policy" kicker="Legal" updated="29 September 2026">
+    <LegalShell title="Privacy Policy" kicker="Legal" updated="14 December 2026">
       <p className="draftnote">This is a placeholder policy covering the waitlist only. We&apos;ll publish a full privacy policy before the product itself launches.</p>
       <p>This page explains what we collect when you join the Gyanvistara waitlist and how we use it. It is written in plain language on purpose.</p>
       <h2>What we collect</h2>
       <ul>
-        <li>Your name, email address, school, role and typical class strength.</li>
-        <li>An optional note, if you choose to write one.</li>
+        <li>Your name, email address and mobile number.</li>
+        <li>Your role, and your school&apos;s name, board and city.</li>
       </ul>
       <h2>Why we collect it</h2>
       <ul>
