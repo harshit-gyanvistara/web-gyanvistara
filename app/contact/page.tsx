@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import LegalShell from "@/components/LegalShell";
 
-export const metadata: Metadata = { title: "Contact — Gyanvistara", description: "Get in touch with the Gyanvistara team." };
+export const metadata: Metadata = {
+  title: "Contact Gyanvistara — Talk to Our Team",
+  description: "Get in touch with the Gyanvistara team about bringing the AI teaching assistant to your school, or join the waitlist for early access.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function Contact() {
   return (
@@ -18,7 +22,7 @@ export default function Contact() {
         <a href="https://www.facebook.com/share/19Kyf7PJpz/" target="_blank" rel="noopener noreferrer">Facebook</a>
       </p>
       <h2>Want early access?</h2>
-      <p>If you&apos;re asking about bringing Gyanvistara to your school, the quickest path is to <a href="/#join">join the waitlist</a> with your school&apos;s details — we&apos;ll be in touch as we onboard new schools.</p>
+      <p>If you&apos;re asking about bringing Gyanvistara to your school, the quickest path is to <a href="/join">join the waitlist</a> with your school&apos;s details — we&apos;ll be in touch as we onboard new schools.</p>
       <h2>Press or partnerships</h2>
       <p>For press enquiries or partnership ideas, email us with a short note on what you have in mind and we&apos;ll route it to the right person.</p>
     </LegalShell>

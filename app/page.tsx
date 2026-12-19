@@ -6,7 +6,10 @@ import Samples from "@/components/Samples";
 import SiteNav from "@/components/SiteNav";
 import StickyCta from "@/components/StickyCta";
 import WaitlistForm from "@/components/WaitlistForm";
+import SectionScroll from "@/components/SectionScroll";
 import { faq } from "@/lib/faq";
+
+export const metadata = { alternates: { canonical: "/" } };
 
 const I = ({ d }: { d: string }) => (
   <svg className="ds-icon" aria-hidden viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
@@ -103,16 +106,17 @@ export default function Home() {
     <>
       <SiteNav />
       <StickyCta />
+      <SectionScroll />
       <main id="main">
         <div className="ds-wrap">
           <header className="ds-hero">
             <div>
-              <p className="ds-kicker"><span className="ds-deva">ज्ञान</span> · AI teaching assistant for Indian schools</p>
+              <p className="ds-kicker"><span className="ds-deva">ज्ञानविस्तारा</span> · AI teaching assistant for Indian schools</p>
               <Headline as="h1" first="Teach more." second="Prepare less." />
-              <p className="ds-lead">Gyanvistara drafts your lesson plans, worksheets and question papers, and keeps your calendar and tasks in order, <b>so your evenings are yours again.</b></p>
+              <p className="ds-lead">Gyanvistara drafts lesson plans, worksheets and question papers for your board and chapter, and keeps calendars, tasks and the staff roster in one place, <b>so teachers get their evenings back and schools run smoother.</b></p>
               <div className="ds-actions">
-                <Button href="#join">Join the waitlist</Button>
-                <GhostLink href="#workflow">See how it works</GhostLink>
+                <Button href="/join">Join the waitlist</Button>
+                <GhostLink href="/workflow">See how it works</GhostLink>
               </div>
               <p className="ds-note">Free to join · No credit card · CBSE, ICSE and state boards · English and Hindi · Classes 1–12</p>
               <Stats items={[["6", "content tools"], ["< 15s", "first draft (illustrative)"], ["3", "worksheet levels"], ["1", "school workspace"]]} />
@@ -123,7 +127,7 @@ export default function Home() {
           <section className="ds-section" aria-label="The problem">
             <div className="ds-sectionhead">
               <Headline first="The school day ends at 3:30." second="The work doesn&apos;t." />
-              <p className="ds-lead">Teachers spend their evenings on lesson plans, worksheets, papers and paperwork. It is unpaid, repetitive and it steals time from the classroom and from home.</p>
+              <p className="ds-lead">Lesson plans, worksheets, papers, circulars. Teachers carry hours of unpaid prep home every night, and schools feel it in tired staff and uneven material.</p>
             </div>
             <div className="ds-pair">
               <Evening title="A typical evening" rows={evenings} total="About 3 hours 45 min of prep" />
@@ -168,8 +172,8 @@ export default function Home() {
 
           <section className="ds-section" id="samples">
             <div className="ds-sectionhead">
-              <Headline first="Real drafts," second="ready to use." />
-              <p className="ds-lead">Every output is structured the way a teacher would write it. Here is what you get.</p>
+              <Headline first="Real drafts," second="ready to refine." />
+              <p className="ds-lead">Structured the way a teacher would write it. Here is what lands in your editor.</p>
             </div>
             <Samples />
           </section>
@@ -199,7 +203,7 @@ export default function Home() {
           </section>
 
           <section className="ds-section" id="why">
-            <div className="ds-headblock"><Headline first="Why you need us." second="Six reasons." /></div>
+            <div className="ds-headblock"><Headline first="Six reasons" second="it fits your school." /></div>
             <ol className="ds-grid">
               {why.map(([t, d, v], k) => (
                 <li key={t}>
@@ -227,8 +231,8 @@ export default function Home() {
 
           <section className="ds-join" id="join">
             <div>
-              <Headline first="Your evenings," second="given back." />
-              <p className="ds-lead" style={{ marginTop: 24 }}>Join the waitlist and be first to bring Gyanvistara to your staff. <b>Free to join, no credit card.</b></p>
+              <Headline first="Bring Gyanvistara" second="to your school." />
+              <p className="ds-lead" style={{ marginTop: 24 }}>Join the waitlist and be among the first to give your teachers their evenings back. <b>Free to join, no credit card.</b></p>
               <ol className="ds-steps">
                 {next.map(([t, d]) => <li key={t}><div><h3>{t}</h3><p className="ds-text">{d}</p></div></li>)}
               </ol>

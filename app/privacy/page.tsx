@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import LegalShell from "@/components/LegalShell";
 
-export const metadata: Metadata = { title: "Privacy Policy — Gyanvistara", description: "How Gyanvistara handles your waitlist information." };
+export const metadata: Metadata = {
+  title: "Privacy Policy — Gyanvistara Waitlist and Website",
+  description: "How Gyanvistara handles your waitlist information and website data, what we collect, why we collect it, and how you can reach us about it.",
+  alternates: { canonical: "/privacy" },
+};
 
 export default function Privacy() {
   return (

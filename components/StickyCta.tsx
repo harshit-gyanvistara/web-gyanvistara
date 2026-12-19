@@ -16,7 +16,7 @@ export default function StickyCta() {
   }, []);
   return (
     <div className={`ds-sticky${show ? " on" : ""}`} aria-hidden={!show}>
-      <a href="#join" className="ds-btn" tabIndex={show ? 0 : -1}>Join the waitlist</a>
+      <a href="/join" className="ds-btn" tabIndex={show ? 0 : -1}>Join the waitlist</a>
     </div>
   );
 }
