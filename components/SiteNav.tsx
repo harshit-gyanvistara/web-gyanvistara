@@ -8,8 +8,8 @@ export default function SiteNav() {
       <div className="ds-wrap">
         <Nav
           brand={<><Logo />Gyanvistara</>}
-          links={[["Features", "/#features"], ["Workflow", "/#workflow"], ["Samples", "/#samples"], ["Why us", "/#why"], ["FAQ", "/#faq"], ["About", "/about"]]}
-          end={<Button href="/#join" size="sm">Join waitlist</Button>}
+          links={[["Features", "/features"], ["Workflow", "/workflow"], ["Samples", "/samples"], ["Why us", "/why"], ["FAQ", "/faq"], ["About", "/about"]]}
+          end={<Button href="/join" size="sm">Join waitlist</Button>}
         />
       </div>
     </>

@@ -17,8 +17,8 @@ export default function Footer() {
           </div>
         }
         columns={[
-          ["Product", [["Features", "/#features"], ["Workflow", "/#workflow"], ["Samples", "/#samples"], ["FAQ", "/#faq"]]],
-          ["Company", [["About", "/about"], ["Contact", "/contact"], ["Waitlist", "/#join"]]],
+          ["Product", [["Features", "/features"], ["Workflow", "/workflow"], ["Samples", "/samples"], ["FAQ", "/faq"]]],
+          ["Company", [["About", "/about"], ["Contact", "/contact"], ["Waitlist", "/join"]]],
           ["Legal", [["Privacy Policy", "/privacy"], ["Terms & Conditions", "/terms"]]],
         ]}
       />

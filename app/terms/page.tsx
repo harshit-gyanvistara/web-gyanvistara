@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import LegalShell from "@/components/LegalShell";
 
-export const metadata: Metadata = { title: "Terms & Conditions — Gyanvistara", description: "Terms for using the Gyanvistara website and waitlist." };
+export const metadata: Metadata = {
+  title: "Terms & Conditions — Gyanvistara Website and Waitlist",
+  description: "The terms for using the Gyanvistara website and joining the waitlist for the AI teaching assistant built for teachers and schools in India.",
+  alternates: { canonical: "/terms" },
+};
 
 export default function Terms() {
   return (

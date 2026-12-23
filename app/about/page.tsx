@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import LegalShell from "@/components/LegalShell";
 
-export const metadata: Metadata = { title: "About — Gyanvistara", description: "Why we're building Gyanvistara, the AI teaching assistant for Indian schools." };
+export const metadata: Metadata = {
+  title: "About Gyanvistara — AI Teaching Assistant for Schools",
+  description: "Why we are building Gyanvistara, the AI teaching assistant for Indian schools, and how we are onboarding schools in small groups, with teachers first.",
+  alternates: { canonical: "/about" },
+};
 
 export default function About() {
   return (
@@ -15,7 +19,7 @@ export default function About() {
         <li><strong>The whole school, not just one teacher.</strong> Principals and admins need visibility and a staff roster, not just another app for teachers to check.</li>
       </ul>
       <h2>Where we are</h2>
-      <p>We&apos;re a small team building Gyanvistara and onboarding schools in small groups so we can get the details right before opening more widely. If that sounds useful for your school, <a href="/#join">join the waitlist</a> — we&apos;d love to hear from you.</p>
+      <p>We&apos;re a small team building Gyanvistara and onboarding schools in small groups so we can get the details right before opening more widely. If that sounds useful for your school, <a href="/join">join the waitlist</a> — we&apos;d love to hear from you.</p>
       <h2>Get in touch</h2>
       <p>Questions, feedback, or just want to say hello? Visit our <a href="/contact">contact page</a> or email us directly at <a href="mailto:harshit.gyanvistara@gmail.com">harshit.gyanvistara@gmail.com</a>.</p>
     </LegalShell>
